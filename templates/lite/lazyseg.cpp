@@ -6,8 +6,9 @@ template<class T, class U> struct LazySegmentTree {
     V<U> lazy;
 
     //ans, sum, len
-    const T TD = {0, 0, 0};
-    const U LD = 0;
+    inline static const T TD = {0, 0, 0};
+    inline static const U LD = 0;
+    inline static const U INV2 = U(1) / 2;
     T tm(T a, T b) {
         return {
             a[0] + b[0] + a[1] * b[1], 
@@ -20,7 +21,7 @@ template<class T, class U> struct LazySegmentTree {
     }
     T ltm(U a, T b) {
         return {
-            b[0] + b[1] * (b[2] - 1) * a + a * a * b[2] * (b[2] - 1) / 2,
+            b[0] + b[1] * (b[2] - 1) * a + a * a * b[2] * (b[2] - 1) * INV2,
             b[1] + b[2] * a,
             b[2]
         };
@@ -32,7 +33,7 @@ template<class T, class U> struct LazySegmentTree {
         lazy.resize(2 * len, LD);
     }
 
-    LazySegmentTree(V<T> &arr) {
+    LazySegmentTree(const V<T> &arr) {
         len = 1; while (len < arr.size()) len *= 2;
         tree.resize(2 * len, TD);
         lazy.resize(2 * len, LD);
@@ -120,4 +121,4 @@ template<class T, class U> struct LazySegmentTree {
         cerr<<endl;
     }
 };
-using SegTree = LazySegmentTree<array<Mint, 3>, Mint>;
+using LazySegTree = LazySegmentTree<array<Mint, 3>, Mint>;
