@@ -1,6 +1,6 @@
 struct DSU {
 	V<int> e;
-	DSU(int n) { e.resize(n, -1); }
+	DSU(int n) { e.resize(n + 1, -1); }
 	int get(int x) { return e[x] < 0 ? x : e[x] = get(e[x]); }
 	bool unite(int x, int y) {  
 		x = get(x), y = get(y);
