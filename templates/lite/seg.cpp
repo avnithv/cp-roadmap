@@ -3,7 +3,7 @@ template<class T> class SegmentTree {
     int len;
     V<T> tree;
 
-    const T TD = {0, inf, inf, 0};
+    inline static const T TD = {0, inf, inf, 0};
     T tm(T a, T b) {
         T c{
             min(a[0]+b[0], a[1]+b[2]),
@@ -24,7 +24,7 @@ template<class T> class SegmentTree {
         tree.resize(2 * len, TD);
     }
 
-    public: SegmentTree(V<T> &arr) {
+    public: SegmentTree(const V<T> &arr) {
         len = 1; while (len < arr.size()) len *= 2;
         tree.resize(2 * len, TD);
         for (int i = 0; i < arr.size(); i++) tree[i+len] = arr[i];
